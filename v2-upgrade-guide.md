@@ -1,5 +1,3 @@
-# v2 upgrade guide
-
 v2 of the ElevenLabs introduces a variety of new features and breaking changes to the SDK.
 
 The largest change is the renaming of many methods to simplify the API surface. Here's the complete list of method name changes:
