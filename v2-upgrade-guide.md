@@ -130,7 +130,7 @@ const audioBuffers: Buffer[] = [];
 for (const paragraph of paragraphs) {
   const response = await elevenlabs.textToSpeech.convert("T7QGPtToiqH4S8VlIkMJ", {
     text: paragraph,
-    model_id: "eleven_multilingual_v2",
+    modelId: "eleven_multilingual_v2",
     previousRequestIds: requestIds,
   }).withRawResponse();
 
@@ -170,3 +170,16 @@ const event = await elevenlabs.webhooks.constructEvent(req.body, sigHeader, proc
 ## Removal of `generate` method
 
 `generate` has been removed from the SDK. Instead use the `elevenlabs.textToSpeech.convert` method to generate text-to-speech audio.
+
+## Snake case for variables
+
+Parameters for SDK methods now use snake case to be more in line with the JavaScript ecosystem. For example:
+
+```typescript
+const audio = await client.textToSpeech.convert("JBFqnCBsd6RMkjVDRZzb", {
+  text: "The first move is what sets everything in motion.",
+  modelId: "eleven_multilingual_v2", // modelId instead of model_id
+  outputFormat: "mp3_44100_128", // outputFormat instead of output_format
+});
+
+```
